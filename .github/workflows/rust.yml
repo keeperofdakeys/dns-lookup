@@ -57,15 +57,20 @@ jobs:
         os: [ubuntu-latest, windows-latest, macOS-latest]
 
     steps:
+
+    - uses: actions/checkout@master
+    - name: Generate lockfile
+      env:
+        # Prefer compatible dependencies.
+        CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+      run: cargo generate-lockfile
     - name: Install tools
       uses: taiki-e/install-action@v2
       with:
-        tool: |
-          cargo-hack
-          cargo-minimal-versions
-      
-    - uses: actions/checkout@master
+        tool: cargo-hack
+    - name: Fetch dependencies
+      run: cargo hack fetch --locked --rust-version
     - name: Run tests
-      run: cargo minimal-versions test --rust-version --verbose
+      run: cargo hack test --offline --rust-version --verbose
 
     timeout-minutes: 10
