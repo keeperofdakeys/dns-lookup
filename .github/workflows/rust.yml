@@ -12,6 +12,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Test with newest dependencies.
   test:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -29,6 +30,7 @@ jobs:
 
     timeout-minutes: 10
 
+  # Test haiku platform
   haiku:
     runs-on: ubuntu-latest
     defaults:
@@ -52,6 +54,28 @@ jobs:
 
     timeout-minutes: 30
 
+
+  # Test MSRV with minimal dependency versions, to check lower bounds.
+  msrv-minimal:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macOS-latest]
+
+    steps:
+    - name: Install tools
+      uses: taiki-e/install-action@v2
+      with:
+        tool: |
+          cargo-hack
+          cargo-minimal-versions
+    - uses: actions/checkout@master
+    - name: Run tests
+      run: cargo minimal-versions test --rust-version --verbose
+
+    timeout-minutes: 10
+
+  # Test MSRV with newest dependencies compatible with MSRV.
   msrv:
     runs-on: ${{ matrix.os }}
     strategy:
