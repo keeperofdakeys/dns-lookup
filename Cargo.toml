@@ -35,7 +35,7 @@ cfg-if = "^1.0"
 
 [target."cfg(windows)".dependencies.windows-sys]
 version = ">=0.45, <0.102"
-features = ["Win32_Networking_WinSock", "Win32_Foundation"]
+features = ["Win32_Networking_WinSock"]
 
 [target."cfg(unix)".dependencies]
 libc = "^0.2"
